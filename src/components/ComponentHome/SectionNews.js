@@ -35,7 +35,7 @@ const NewsList = () => {
       .catch((error) => {
         console.log(error);
       });
-  }, []);
+  }, [newsApiKey]);
 
   const arrays = news.map((item, idx) => {
     if (idx < 3) {
