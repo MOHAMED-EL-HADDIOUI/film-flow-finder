@@ -3,21 +3,27 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import axios from "axios";
 
 const Unsplash = () => {
+    // Public browser-side Unsplash key; never place server secrets in REACT_APP_* variables.
+    const unsplashAccessKey = process.env.REACT_APP_UNSPLASH_ACCESS_KEY;
     const [photo, setPhoto] = useState ([]);
 
     useEffect(() => {
+        if (!unsplashAccessKey) {
+            console.warn("REACT_APP_UNSPLASH_ACCESS_KEY is not configured.");
+            return;
+        }
+
         axios
-          .get(
-            "https://api.unsplash.com/photos/?client_id=4ETFlbsID3AxEXNNBdo8WGMLtu2dAm_FEKHyHA3YnZk"
-          )
+          .get("https://api.unsplash.com/photos/", {
+            params: { client_id: unsplashAccessKey }
+          })
           .then((result) => {
-            // console.log(result.data);
             setPhoto(result.data);
           })
           .catch((error) => {
-            console.log(error);
+            console.error("Unable to load Unsplash photos:", error);
           });
-      }, []);
+      }, [unsplashAccessKey]);
 
     //   console.log(photo)
 
