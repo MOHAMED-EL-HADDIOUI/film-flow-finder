@@ -138,4 +138,4 @@ Copy `.env.example` to `.env` and set the public browser-side keys used by the R
 cp .env.example .env
 ```
 
-Set `REACT_APP_TMDB_API_KEY` and `REACT_APP_UNSPLASH_ACCESS_KEY` in that local file before starting the development server. React `REACT_APP_*` values are bundled into browser JavaScript and are **not private secrets**; restrict their use at the provider and never put server credentials in them. The real `.env` file is ignored by Git.
+Set `REACT_APP_TMDB_API_KEY`, `REACT_APP_UNSPLASH_ACCESS_KEY`, and `REACT_APP_NEWS_API_KEY` in that local file before starting the development server. React `REACT_APP_*` values are bundled into browser JavaScript and are **not private secrets**; restrict their use at the provider and never put server credentials in them. The real `.env` file is ignored by Git.
