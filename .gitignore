@@ -1,0 +1,7 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+node_modules/
+build/
