@@ -32,11 +32,22 @@ const SectionHome = () => {
 const MovieList = () => {
   const [movie, setMovie] = useState([]);
 
+  const tmdbApiKey = process.env.REACT_APP_TMDB_API_KEY;
+
   useEffect(() => {
+    if (!tmdbApiKey) {
+      console.warn("REACT_APP_TMDB_API_KEY is not configured.");
+      return;
+    }
+
     axios
-      .get(
-        "https://api.themoviedb.org/3/movie/upcoming?api_key=572e9f2c533885e3d1f8d9c7071eb429&language=en-US&page=1"
-      )
+      .get("https://api.themoviedb.org/3/movie/upcoming", {
+        params: {
+          api_key: tmdbApiKey,
+          language: "en-US",
+          page: 1,
+        },
+      })
       .then((result) => {
         // console.log(result.data);
         setMovie(result.data.results);
@@ -44,7 +55,7 @@ const MovieList = () => {
       .catch((error) => {
         console.log(error);
       });
-  }, []);
+  }, [tmdbApiKey]);
 
   const array = movie.map((item, index) => {
     if (index < 12) {
