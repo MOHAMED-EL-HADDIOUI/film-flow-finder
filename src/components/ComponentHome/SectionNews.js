@@ -23,17 +23,27 @@ function SectionNews() {
 const NewsList = () => {
   const [news, setNews] = useState([]);
 
+  const newsApiKey = process.env.REACT_APP_NEWS_API_KEY;
+
   useEffect(() => {
+    if (!newsApiKey) {
+      console.warn("REACT_APP_NEWS_API_KEY is not configured.");
+      return;
+    }
+
     axios
-      .get(
-        "https://newsapi.org/v2/top-headlines?country=us&category=entertainment&apiKey=069c58dea3b6464caf46224e2bbc4d4f"
-      )
+      .get("https://newsapi.org/v2/top-headlines", {
+        params: {
+          country: "us",
+          category: "entertainment",
+          apiKey: newsApiKey,
+        },
+      })
       .then((result) => {
-        console.log(result.data.articles);
         setNews(result.data.articles);
       })
       .catch((error) => {
-        console.log(error);
+        console.error("Unable to load entertainment news:", error);
       });
   }, [newsApiKey]);
 
